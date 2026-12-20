@@ -1,0 +1,146 @@
+/* Mobile interaction, with desktop layout retained above the phone breakpoint. */
+.spaceTabs,.pageMarks,.toolBar,.sheetPull,.dialogBody .takePhoto{display:none}
+.heroTrack.still{height:auto}
+.heroTrack.still .hero{position:relative}
+.playTrack{position:absolute;inset:0;margin:auto;display:flex;align-items:center;gap:12px;width:fit-content;height:fit-content;padding:12px 19px;background:#1d1915e8;color:var(--paper);border:1px solid #fff9}
+@media(max-width:640px) and (max-aspect-ratio:1/2){
+ .hero .landscape picture img{right:auto;left:6.69856%;width:52.87082%}
+}
+@media(max-width:760px){
+ :root{--pad:clamp(16px,5.3vw,34px);--bar:72px}
+ header.compact{height:60px}
+ .price{min-height:44px;font-size:13px;padding:8px 13px;gap:10px}
+ .compact .price{border:3px solid transparent;background-clip:padding-box;border-radius:6px;padding:5px 12px}
+ .mobileMenu{width:44px;margin-inline-end:-9px}
+ .utilities{gap:4px}
+ .heroButton{min-height:44px}
+ .collection,.craft,.factory,.contact,.designer{scroll-margin-top:60px}
+ .collection{padding-block:clamp(26px,4svh,48px) 25px}
+ .intro{margin-bottom:13px}
+ .intro h2{font-size:clamp(33px,9vw,48px)}
+ .intro p{font-size:clamp(14px,4vw,18px)}
+ .spaceTabs,.toolBar{display:flex;align-items:stretch;justify-content:space-between}
+ .spaceTabs{margin-bottom:17px;border-bottom:1px solid #79532235}
+ .spaceTabs button{flex:auto;min-height:46px;color:#625341;position:relative;font-size:clamp(14px,3.8vw,18px)}
+ .spaceTabs button[aria-pressed=true]{color:#724714;font-weight:730}
+ .spaceTabs button:after,.toolBar button:after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:currentColor;transform:scaleX(0);transition:transform .32s var(--ease)}
+ .spaceTabs [aria-pressed=true]:after,.toolBar [aria-pressed=true]:after{transform:scaleX(1)}
+ /* Symmetric end padding centres the first and last snap points in RTL. */
+ .examples{display:flex;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);height:clamp(332px,min(56svh,119vw),630px);gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none}
+ .examples::-webkit-scrollbar{display:none}
+ .examples button{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+ .examples button:focus-visible{outline-offset:-4px}
+ .examples button[aria-pressed=true] img{animation:none}
+ .examples [aria-pressed=true] .caption small,.examples .create{animation:spaceLabel .25s var(--ease)}
+ @keyframes spaceLabel{from{opacity:0;transform:translateY(4px)}}
+ .examples button:hover img{transform:none}
+ .examples img{object-position:55% center}
+ .examples .caption,.examples [aria-pressed=true] .caption{padding:clamp(19px,5vw,36px);flex-direction:column;justify-content:flex-end;align-items:flex-start;font-size:clamp(26px,7vw,39px);background:linear-gradient(transparent 27%,#150e0760 54%,#100c08ee);gap:12px}
+ .caption small{font-size:clamp(14px,3.85vw,18px);line-height:1.75;margin-top:6px;text-wrap:pretty}
+ .caption i{display:none}
+ .create{min-height:44px;font-weight:670;font-size:16px;justify-content:space-between;padding:0 0 2px;gap:21px}
+ .galleryNote,.pageMarks{display:flex;align-items:center;justify-content:space-between}
+ .galleryNote{margin-top:13px}
+ .galleryNote small{margin:0}
+ .pageMarks{gap:5px}
+ .pageMarks i{width:14px;height:3px;background:#dbcdb9;transition:width .34s var(--ease)}
+ .pageMarks i.current{width:29px;background:#835724}
+ .craft .materials{gap:4px;justify-content:space-between}
+ .materials button,.presets button,.homeTypes button,.partList button,.studioBody .presets button{min-height:44px}
+ .factory:after{background-image:url(/media/mobile/weave.webp)}
+ .contact:before{background-image:url(/media/mobile/dusk.webp)}
+ .contact .lamps{pointer-events:none}
+ .channels button{min-height:52px}
+
+ /* The drawer lives with its viewer so the next chapter is never covered. */
+ .designer{--dock:#faf6ed;display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:min(850px,calc(100svh - 60px));padding:0;background:#211e19;overflow:hidden}
+ .designTitle{padding:12px var(--pad) 0}
+ .designTitle h3{font-size:clamp(22px,6.4vw,29px)}
+ .designTitle a{font-size:15px;min-height:44px}
+ .designModel{width:100%;margin:0;height:auto;min-height:0;flex:1 0 210px}
+ .designModel .model{inset:0 0 56px;height:auto}
+ .designModel .spin{position:absolute;inset:0}
+ .rotator{bottom:11px;padding:0 7px;min-height:44px}
+ .rotator button{min-width:44px;min-height:44px;gap:6px}
+ .rotator .sound{gap:3px;scale:1}
+ .designer .controls{position:relative;width:100%;max-width:none;margin:0;padding:0 var(--pad) max(16px,env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--dock);color:var(--ink);box-shadow:0 -16px 50px #100a062b;animation:openTools .42s var(--ease) both}
+ @keyframes openTools{from{transform:translateY(42px);opacity:0}}
+ .sheetPull{display:grid;place-items:center;position:absolute;top:-11px;height:40px;width:38%;right:31%;touch-action:none;z-index:1}
+ .sheetPull:before{content:'';width:38px;height:4px;background:#b9ac98;border-radius:4px}
+ .toolBar{padding-top:19px;border-bottom:1px solid #79532233;font-weight:630}
+ .toolBar button{display:flex;align-items:center;justify-content:center;position:relative;min-height:49px;gap:7px;flex:auto;color:#675d50;font-size:clamp(14px,3.8vw,18px)}
+ .toolBar [aria-pressed=true]{color:#795322}
+ .controls .homeTypes{gap:24px;margin:0}
+ .controls .homeTypes button{font-size:15px;padding:0}
+ .controls .homeTypes [aria-pressed=true],.designer .controls :is(.row span,.presets,.partList b){color:#795322}
+ .controls .row{padding:10px 0;border:none;font-size:16px}
+ .controls .swatches{margin:5px 5px 14px;gap:24px}
+ .controls .swatches button{border-color:#5438214d}
+ .controls .swatches [aria-pressed=true]{outline-color:#795322}
+ .controls .finishOptions,.controls .roofOptions{min-height:141px;padding-top:5px;animation:openTools .24s var(--ease)}
+ .controls[data-tool=finish] .roofOptions,.controls[data-tool=roof] .finishOptions,.controls.folded :is(.finishOptions,.roofOptions,.partList,.textlink,.action),.controls:not([data-tool=parts]) .textlink{display:none}
+ .designer .controls .action{min-height:50px;margin-top:12px;padding:11px 20px;background:#27231d;color:#fff4db}
+ .controls input[type=range]{accent-color:#795322;height:42px}
+ .presets button{padding-inline:6px}
+ .controls :is(.partList,.partList>div){border-color:#79532232}
+ .controls .partList p{color:#514432}
+ .controls .partList{border-top:0}
+ .controls .textlink{margin:8px auto 0;color:#795322}
+ .controls.folded{padding-bottom:10px}
+ .controls.folded .toolBar{border:0}
+ /* The native file picker and rear camera are separate user-initiated actions. */
+ dialog:not(.video){margin:auto 0 0;width:100%;max-width:100%;max-height:96dvh;border-radius:22px 22px 0 0}
+ dialog[open]:not(.video){animation:rise .3s var(--ease)}
+ @keyframes rise{from{transform:translateY(30%);opacity:.2}}
+ dialog .dialogBody,.menuBody{padding:58px var(--pad) max(22px,env(safe-area-inset-bottom))}
+ dialog .dialogBody h2{font-size:clamp(24px,6.8vw,32px);margin-bottom:7px}
+ dialog .dialogBody input:not([type=checkbox],[type=range]),dialog textarea{font-size:16px}
+ .studioBody .photoStage{min-height:185px;height:clamp(185px,34svh,380px)}
+ dialog .studioBody:not(.hasImage) .dialogBody label{display:none}
+ .studioBody:not(.hasImage) .photoStage{touch-action:pan-y;cursor:auto}
+ .studioBody .dialogBody{padding-top:18px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .studioBody .dialogBody p{margin:4px 0 8px;line-height:1.65}
+ .studioBody .dialogBody small{font-size:14px;line-height:1.65}
+ .studioBody .dialogBody .action{margin-top:13px;min-height:51px}
+ .studioBody .dialogBody .takePhoto{display:flex}
+ .studioBody .dialogBody .pickPhoto{color:var(--ink);background:transparent;border:1px solid #885e3877}
+ .studioBody .dialogBody .textlink{margin:6px auto 0;color:#6b4518}
+ .studioBody .dialogBody .textlink:focus-visible{outline-color:#744914}
+ .studioBody .dialogBody label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:0;min-height:44px}
+ .studioBody .dialogBody input[type=range]{width:64%;height:42px}
+ .studioBody .presets{padding:0;font-size:14px;color:#795322}
+ .studioBody.hasImage .photoStage{height:clamp(180px,calc(96dvh - 437px),55svh)}
+ .studioBody.hasImage .dialogBody small{display:none}
+}
+@media(max-width:355px){
+ .toolBar button{gap:4px}
+ .toolBar svg{width:18px}
+ .studioBody .presets{font-size:13px}
+ .studioBody .presets button{padding:0 1px}
+ .heroText p{font-size:15px}
+ .compact .wordmark,.wordmark{width:79px}
+ .price{padding-inline:10px}
+}
+@media(max-height:600px) and (orientation:landscape) and (max-width:900px){
+ .studioBody{display:grid;grid-template-columns:43% 57%}
+ .studioBody .photoStage,.studioBody.hasImage .photoStage{position:sticky;top:0;min-height:0;height:94dvh}
+ .studioBody .dialogBody{padding:42px 18px 18px}
+ dialog .studioBody:not(.hasImage) .dialogBody label{display:none}
+ .studioBody .dialogBody .takePhoto{display:flex}
+}
+@media(max-height:700px) and (max-width:760px){
+ .designTitle{padding-top:4px}
+ .controls .homeTypes button{min-height:44px}
+ .controls .row{padding-block:3px}
+ .controls .finishOptions,.controls .roofOptions{min-height:124px;padding-top:0}
+ .controls .swatches{margin-block:4px 8px}
+ .designer .controls .action{margin-top:7px;min-height:48px}
+ .studioBody:not(.hasImage) .photoStage{height:30svh}
+ .studioBody .dialogBody{padding-top:10px}
+ .studioBody .dialogBody p{font-size:14px}
+ .studioBody .dialogBody .action{margin-top:8px;min-height:46px}
+ .quote .dialogBody{padding-top:46px}
+ .quote .dialogBody label:not(.attach){margin-top:9px}
+ .quote .dialogBody small{line-height:1.55}
+ .quote .dialogBody .action{margin-top:16px}
+}
