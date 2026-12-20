@@ -9,6 +9,33 @@ function Flight({progress,compact,light}:{progress:number;compact:boolean;light:
  const video=useRef<HTMLVideoElement>(null)
  const target=useRef(0)
  const [visible,show]=useState(false)
+ const source='/media/'+(light?'mobile/':'')+(compact?'flight-small.mp4':'flight.mp4')
+ useEffect(()=>{
+  const el=video.current
+  if(!el)return
+  // Some static hosts ignore byte ranges. A local blob keeps all 97 frames seekable.
+  const controller=new AbortController()
+  let objectUrl:string|undefined
+  async function load(player:HTMLVideoElement){
+   try{
+    const response=await fetch(source,{signal:controller.signal,priority:'high'})
+    if(!response.ok)throw new Error('Film unavailable')
+    const film=await response.blob()
+    if(controller.signal.aborted)return
+    objectUrl=URL.createObjectURL(film)
+    player.src=objectUrl
+   }catch{
+    if(!controller.signal.aborted)player.src=source
+   }
+  }
+  void load(el)
+  return ()=>{
+   controller.abort()
+   el.removeAttribute('src')
+   el.load()
+   if(objectUrl)URL.revokeObjectURL(objectUrl)
+  }
+ },[source])
  // Complete one decode before seeking again, keeping only the latest scroll position.
  function seek(){
   const el=video.current
@@ -22,7 +49,6 @@ function Flight({progress,compact,light}:{progress:number;compact:boolean;light:
  },[progress])
  return <video ref={video} className={compact?'portraitFilm':''} muted playsInline preload="auto"
    aria-hidden="true" tabIndex={-1} style={{opacity:visible?1:0}}
-   src={'/media/'+(light?'mobile/':'')+(compact?'flight-small.mp4':'flight.mp4')}
    onLoadedData={()=>{show(true);seek()}} onSeeked={seek} onError={()=>show(false)}/>
 }
 

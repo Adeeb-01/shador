@@ -87,8 +87,10 @@ test('3G gets a lighter film, data saving skips automatic video',async({page})=>
   const connection=Object.assign(new EventTarget(),{effectiveType:'3g',saveData:false})
   Object.defineProperty(navigator,'connection',{value:connection,configurable:true})
  })
+ const lightFilm=page.waitForRequest(/\/media\/mobile\/flight(-small)?\.mp4$/)
  await page.goto(url)
- await expect(page.locator('.hero video')).toHaveAttribute('src',/mobile\/flight(-small)?\.mp4/)
+ await lightFilm
+ await expect(page.locator('.hero video')).toHaveCSS('opacity','1')
  await page.evaluate(()=>{
   const connection=(navigator as Navigator & {connection:EventTarget & {saveData:boolean}}).connection
   connection.saveData=true;connection.dispatchEvent(new Event('change'))

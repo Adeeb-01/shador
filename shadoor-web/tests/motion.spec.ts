@@ -56,3 +56,22 @@ test('Short reversible descent, or a still photo, then the three spaces',async({
   await expect(page.locator('dialog input[name=phone]')).toBeVisible()
  }
 })
+
+test('Descent follows scroll when the host only serves full MP4 responses',async({page},info)=>{
+ test.skip(info.project.name==='reduced-motion','Still image by preference')
+ let requests=0
+ await page.route(/\/media\/(mobile\/)?flight(-small)?\.mp4$/,async route=>{
+  requests++
+  const path='public'+new URL(route.request().url()).pathname
+  await route.fulfill({status:200,contentType:'video/mp4',path})
+ })
+ await page.goto(process.env.SHADOOR_URL??'/')
+ const film=page.locator('#home video')
+ await expect(film).toHaveCSS('opacity','1',{timeout:15000})
+ const distance=await page.locator('#home').evaluate(el=>el.clientHeight-innerHeight)
+ for(const ratio of [.5,1,0]){
+  await page.evaluate(top=>scrollTo({top,behavior:'instant'}),distance*ratio)
+  await expect.poll(()=>film.evaluate((v:HTMLVideoElement)=>v.seeking?-1:v.currentTime)).toBeCloseTo(3.2*ratio,1)
+ }
+ expect(requests).toBe(1)
+})
