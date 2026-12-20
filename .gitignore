@@ -1,0 +1,23 @@
+# Local project notes, working files and exports
+/AGENTS.md
+/PROJECT_BRAIN.md
+/tmp/
+/*.zip
+/Shadoor-Brand/
+/Shadoor-content/
+/Shadoor-Art-Direction/*
+!/Shadoor-Art-Direction/spaces-study.html
+/Shadoor-UI/*
+!/Shadoor-UI/Art/
+/Shadoor-UI/Art/*
+!/Shadoor-UI/Art/Terrace.png
+!/Shadoor-UI/Art/Open-court.png
+!/Shadoor-UI/Art/Weave.png
+!/Shadoor-UI/Art/Kuwait-v2.png
+/shadoor-web/review/*
+!/shadoor-web/review/*.cjs
+.env*
+!.env.example
+.local/
+*.pem
+*.key
